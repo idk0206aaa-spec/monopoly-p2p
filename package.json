@@ -1,0 +1,23 @@
+{
+  "name": "monopoly-p2p",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "零成本网页联机大富翁：WebRTC P2P + 轻量信令服务器",
+  "scripts": {
+    "start": "node server/signal-server.mjs",
+    "dev": "node --watch server/signal-server.mjs",
+    "test": "node --test test/signal.test.mjs test/rules.test.mjs",
+    "test:e2e": "node test/e2e-browser.mjs",
+    "check": "node test/check-deploy.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

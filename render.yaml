@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: monopoly-p2p
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # 跳过 devDependencies（playwright-core 只在本地跑 E2E 用）
+      - key: NODE_ENV
+        value: production
+      # Render 会加 X-Forwarded-For，开了它限流才按真实 IP 算
+      - key: TRUST_PROXY
+        value: "1"
+      # 想要对称 NAT 也能连，就补上 TURN（Cloudflare Calls / metered.ca 都有免费额度）
+      # - key: TURN_URL
+      #   value: turn:turn.example.com:3478
+      # - key: TURN_USER
+      #   value: user
+      # - key: TURN_PASS
+      #   value: pass
